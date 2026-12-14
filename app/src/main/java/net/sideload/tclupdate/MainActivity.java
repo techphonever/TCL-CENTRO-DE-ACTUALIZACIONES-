@@ -73,6 +73,7 @@ public class MainActivity extends Activity {
     private File downloaded;
     private Runnable progressTick;
     private boolean pendingUsbDownload;
+    private boolean installPromptShown;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -726,7 +727,16 @@ public class MainActivity extends Activity {
                             downloaded = null;
                             usbBtn.setEnabled(false);
                             statusText.setText("Firmware guardado y verificado en el USB. "
-                                    + "Expulsa el USB y sigue las instrucciones de instalacion.");
+                                    + "La TV no se actualiza sola: usa \"Como instalar en la TV\".");
+                            offerInstall();
+                        } else if (DownloadService.resultPath.startsWith("/storage/")
+                                && !DownloadService.resultPath.startsWith("/storage/emulated/")) {
+                            downloaded = null;
+                            usbBtn.setEnabled(false);
+                            statusText.setText("Firmware verificado y guardado en el USB. "
+                                    + "La TV no se actualiza sola ni por OTA: sigue los pasos de "
+                                    + "\"Como instalar en la TV\".");
+                            offerInstall();
                         } else {
                             downloaded = new File(DownloadService.resultPath);
                             usbBtn.setEnabled(true);
@@ -870,18 +880,21 @@ public class MainActivity extends Activity {
     }
 
     private void showInstallHelp() {
-        String msg = "1. Usa un USB formateado en FAT32.\n"
-                + "2. Pulsa \"Guardar en USB\" y elige la raiz del USB.\n"
+        String msg = "La TV no se actualiza sola ni por OTA: las versiones nuevas (como V664) no "
+                + "estan publicadas para todos los numeros de serie, asi que el menu de "
+                + "actualizacion dice \"tu sistema esta actualizado\". Se instala a mano desde "
+                + "el USB con el recovery.\n\n"
+                + "1. Usa un USB formateado en FAT32.\n"
+                + "2. Pulsa \"Descargar directo al USB\" (o \"Guardar en USB\").\n"
                 + "3. El archivo debe quedar en la raiz, sin carpetas.\n"
                 + "4. Apaga la TV y desenchufala de la corriente.\n"
                 + "5. Con la TV apagada, inserta el USB.\n"
                 + "6. Manten pulsado el boton fisico de encendido de la TV (no el del mando) "
                 + "y enchufa la corriente sin soltarlo.\n"
                 + "7. Cuando aparezca la barra de actualizacion, suelta el boton.\n"
-                + "8. No apagues la TV hasta que termine y se reinicie sola.\n\n"
-                + "Si tu modelo no arranca el modo recovery con ese metodo, usa el menu "
-                + "Ajustes > Sistema > Actualizacion del sistema para comprobar si la TV "
-                + "detecta el paquete en el USB.";
+                + "8. No apagues la TV hasta que termine y se reinicie sola (10-15 min).\n\n"
+                + "Si con ese metodo no arranca la actualizacion, prueba a encender la TV con "
+                + "el USB puesto y mantener el boton de encendido del televisor unos segundos.";
 
         new AlertDialog.Builder(this)
                 .setTitle("Instalar el firmware")
@@ -893,6 +906,27 @@ public class MainActivity extends Activity {
                         Toast.makeText(this, "Ajustes no disponibles", Toast.LENGTH_SHORT).show();
                     }
                 })
+                .setNegativeButton("Cerrar", null)
+                .show();
+    }
+
+    /** Aviso tras descargar: la TV no aplica el ZIP sola. */
+    private void offerInstall() {
+        if (installPromptShown) return;
+        installPromptShown = true;
+        new AlertDialog.Builder(this)
+                .setTitle("Firmware listo en el USB")
+                .setMessage("La TV no se actualiza sola ni por aire: el menu de actualizacion "
+                        + "seguira diciendo que estas al dia.\n\n"
+                        + "Para instalar V664:\n"
+                        + "1. Desenchufa la TV de la corriente.\n"
+                        + "2. Inserta el USB (el ZIP debe estar en la raiz).\n"
+                        + "3. Manten pulsado el boton de encendido de la TV y enchufa la corriente "
+                        + "sin soltarlo.\n"
+                        + "4. Suelta el boton cuando aparezca la barra de actualizacion.\n"
+                        + "5. Espera a que termine y se reinicie sola.\n\n"
+                        + "Tiempo aproximado: 10-15 minutos. No cortes la corriente.")
+                .setPositiveButton("Ver todos los pasos", (d, w) -> showInstallHelp())
                 .setNegativeButton("Cerrar", null)
                 .show();
     }

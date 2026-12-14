@@ -84,6 +84,26 @@ La tarjeta superior abre el canal **techphone ever**
 (<https://www.youtube.com/@techphoneever>) para que quien use la app pueda suscribirse
 y apoyar el proyecto. El icono y el banner de la app usan la imagen del canal.
 
+### Actualizar la TV (importante)
+
+La TV **no se actualiza sola** con este ZIP. El menú *Ajustes > Sistema >
+Actualización del sistema* seguirá diciendo "tu sistema está actualizado" porque
+TCL no publica estas versiones (V664) para todos los números de serie; solo llegan
+por OTA las que TCL despliega por regiones.
+
+Procedimiento con el USB ya preparado:
+
+1. USB en FAT32 con el ZIP en la raíz (la app lo deja así).
+2. Apaga la TV y desenchúfala de la corriente.
+3. Inserta el USB.
+4. Mantén pulsado el botón físico de encendido de la TV (no el del mando) y
+   enchufa la corriente sin soltarlo.
+5. Suelta el botón cuando aparezca la barra de actualización.
+6. Espera 10-15 minutos sin cortar la corriente; la TV se reinicia sola.
+
+Si así no arranca, prueba a encender con el USB puesto y mantener el botón del
+televisor unos segundos.
+
 ### USB y FAT32
 
 La app detecta los USB montados y su sistema de archivos (leyendo `/proc/mounts`) y

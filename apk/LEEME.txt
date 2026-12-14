@@ -1,15 +1,16 @@
 ﻿TCL Centro de Actualizaciones - APK
 ===================================
 
-Archivo: TCL-Centro-Actualizaciones-v1.0.apk
+Archivo: TCL-Centro-Actualizaciones-v1.1.apk
 Firma: debug (instalar con adb install -r o desde un explorador de archivos)
 Android minimo: 11 (API 30). Probado en TCL C655A (Android 14, plataforma R75PT01).
 
 Instalacion por ADB:
   adb connect <IP_DE_LA_TV>:5555
-  adb install -r TCL-Centro-Actualizaciones-v1.0.apk
+  adb install -r TCL-Centro-Actualizaciones-v1.1.apk
 
 El APK no flashea el firmware: descubre la actualizacion, la descarga al USB,
 verifica MD5/SHA-256 y te guia para instalarla desde el recovery de la TV.
 
 Canal: https://www.youtube.com/@techphoneever
+
